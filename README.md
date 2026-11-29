@@ -14,6 +14,61 @@ La décompression est vérifiée bit à bit. Le programme de décompression est 
 
 ---
 
+## Pour les neurosciences : ce que la compression mesure sur le cerveau
+
+Compresser au mieux un objet revient à **mesurer la quantité d'information nécessaire pour le décrire**. Pour y arriver, chaque régularité du câblage doit être trouvée et exploitée. Le travail de compression devient ainsi une mesure, chiffrée en bits, de ce qui est stéréotypé et de ce qui est propre à chaque individu. Chaque résultat ci-dessous est marqué *mesuré*, *estimé* ou *borne*.
+
+### 1. Le câblage complet d'une mouche s'écrit en environ 12 Mo, moins que son génome
+- **Mesuré :** 11,97 Mo, soit 6,35 bits par connexion, tout compris. Le génome de la drosophile (≈ 140 millions de paires de bases) pèse environ 35 Mo à 2 bits par base.
+- Parmi ces 12 Mo, environ 390 Ko ne sont que de l'étiquetage : les identifiants FlyWire, attribués au hasard (§2).
+- Ce résultat ne dit pas que le génome « code » ce câblage. Il fixe un ordre de grandeur, utile aux travaux sur le **goulot génomique**, c'est-à-dire la quantité d'information que le génome peut transmettre au câblage.
+
+### 2. Programme d'espèce et individualité : un plancher autour de 9 à 10 Mo
+- **Estimé.** Nous avons comparé 6 à 7 copies d'un même circuit : les deux hémisphères de FlyWire, de MaleCNS et de BANC, plus hemibrain, en nous limitant aux 4 468 types présents en un exemplaire de chaque côté.
+- **Mesuré.** Coût d'une connexion de ces types quand on connaît déjà d'autres copies du circuit :
+
+  | Copies connues | Bits par connexion |
+  |---|---:|
+  | aucune | 6,93 |
+  | le jumeau de l'autre hémisphère | 4,50 |
+  | 5 copies | 3,30 |
+  | une infinité (extrapolé) | ≈ 2,95 |
+
+- **Ce qui reste imprévisible** même avec une infinité de copies est le **câblage individuel**.
+- **Mesuré :** le jumeau de la même mouche prédit mieux qu'une autre mouche. Il existe donc un effet propre à chaque individu, en plus du bruit aléatoire.
+- **Borne démontrée** (programme linéaire) : au moins 1,85 bit par connexion pour la seule présence des connexions.
+- **Conséquence (estimé) :** quelle que soit la méthode, environ 9 à 10 Mo semblent nécessaires pour une mouche donnée.
+- **Mesuré :** environ 43 % des connexions de FlyWire n'ont pas d'équivalent dans MaleCNS au niveau des types.
+
+### 3. Le codec redécouvre seul l'essentiel du « plan d'espèce »
+- **Mesuré :** fournir au codec un modèle d'espèce appris sur d'autres mouches ne rapporte presque rien (≈ 0 Ko). Ses « fiches de rôle » apprises sur une seule mouche contiennent déjà environ 3/4 de ce que la référence apporte.
+- **Mesuré :** sans les fiches de rôle, la position 3D des neurones ferait gagner 446 Ko ; avec elles, il ne reste que 130 Ko. Les rôles appris uniquement à partir des connexions encodent donc implicitement **l'essentiel de la géométrie** du cerveau.
+
+### 4. Un neurone choisit combien de partenaires, puis lesquels presque au hasard
+- **Mesuré :** sur la part « présence », 58 % des bits décrivent **combien** de partenaires un neurone a dans chaque type cellulaire, et 42 % **lesquels**.
+- **Mesuré :** aucun quota. Le nombre de partenaires par type est **plus variable** que ce que prévoit un tirage indépendant, de 1,1 à 12 fois la variance. Il suit une loi binomiale négative, comme une urne de Pólya : chaque partenaire trouvé dans un type rend les suivants plus probables.
+- **Mesuré :** la préférence individuelle d'un neurone porte sur le **nombre** de partenaires, pas sur la **taille** des synapses. Dans un même bloc neurone × type, les synapses ne sont qu'environ 13 % plus grosses ou plus petites qu'ailleurs, et la corrélation entre nombre et taille est d'environ ±0,04.
+- **Mesuré :** l'écart individuel du nombre de partenaires est corrélé à celui du jumeau miroir (r ≈ 0,42) : l'individualité est en partie partagée entre les deux hémisphères.
+
+### 5. Le « bruit » entre hémisphères n'est pas fait d'erreurs de reconstruction
+- **Mesuré :** les connexions présentes d'un seul côté ne se concentrent ni sur les coupes abîmées, ni à certaines profondeurs, ni dans certaines régions : au plus 0,001 bit par désaccord.
+- Seul un facteur de **complétude par neurone** ressort, lié à une branche manquante par exemple. Il représente environ 0,5 % du plancher.
+- L'asymétrie mesurée est donc, pour l'essentiel, **biologique ou aléatoire**, et non un artefact de la reconstruction.
+
+### 6. La force des synapses est surtout du bruit propre à chaque connexion
+- **Estimé :** les poids sont codés à environ 90 % de leur plancher. La variance du logarithme du nombre de synapses entre hémisphères est la même dans les trois mouches (0,68 à 0,70).
+
+### 7. Mouche et cortex de souris ne se ressemblent pas
+- **Mesuré :** à méthode égale, le cortex de souris (MICrONS) se compresse nettement moins bien : ×1,62 contre ×2,0 à ×2,2 pour les mouches. Ses connexions réciproques sont rares (7 % contre 27 %), et 75 % de ses connexions n'ont qu'une synapse.
+- **Mesuré :** chez la souris, ranger les neurones **par position** fait gagner (−99 Ko). Chez la mouche, le même rangement fait perdre (+0,66 Mo) : la mouche se câble **par type**, même entre neurones éloignés, et le cortex **par voisinage**.
+
+### Limites
+- Seuls les résultats marqués « mesuré » ou « borne » sont établis. Les estimations reposent sur des sous-ensembles (types à un exemplaire par côté, soit 6,5 % des connexions) puis sont extrapolées.
+- Les types des autres mouches ont été partiellement mis en correspondance par ressemblance de connectivité.
+- Ces résultats n'ont pas été relus par des pairs.
+
+---
+
 ## 1. Comparaison avec les outils du marché
 
 Toutes les mesures portent sur les mêmes données, mises sous la même forme canonique (`scripts/canon.py`).
