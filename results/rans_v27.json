@@ -1,0 +1,15 @@
+{
+  "candidat": "rans_v27",
+  "valide": true,
+  "manquants": [],
+  "octets_donnees": 11921041,
+  "octets_code": 49428,
+  "octets_total": 11970469,
+  "sha256_blob": "6bd33065124ce519f508a615f3a978370d20d2fb0aca23a0443f95ee4893c9f3",
+  "blob_conserve": "data/blobs/rans_v27.bin",
+  "bits_par_arete": 6.3453392440211465,
+  "sha256_attendu": "789b768b4ce9f249f50781620948b1d55bd086db300916422b3b3f91b52aa60a",
+  "sha256_obtenu": "789b768b4ce9f249f50781620948b1d55bd086db300916422b3b3f91b52aa60a",
+  "temps_encodage_s": 2771.5,
+  "temps_decodage_s": 2258.1
+}

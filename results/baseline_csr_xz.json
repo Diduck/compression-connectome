@@ -1,0 +1,15 @@
+{
+  "candidat": "baseline_csr_xz",
+  "valide": true,
+  "manquants": [],
+  "octets_donnees": 28592140,
+  "octets_code": 1224,
+  "octets_total": 28593364,
+  "sha256_blob": "fe28a953d6c182ca39ca6b7caf6154c0eeed2eaf5111adad8f238eb433a5f313",
+  "blob_conserve": "data/blobs/baseline_csr_xz.bin",
+  "bits_par_arete": 15.156849302043343,
+  "sha256_attendu": "789b768b4ce9f249f50781620948b1d55bd086db300916422b3b3f91b52aa60a",
+  "sha256_obtenu": "789b768b4ce9f249f50781620948b1d55bd086db300916422b3b3f91b52aa60a",
+  "temps_encodage_s": 96.6,
+  "temps_decodage_s": 2.1
+}
